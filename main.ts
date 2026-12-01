@@ -12,9 +12,13 @@
 //   - Entry: the first bar whose trailing 60-minute return exceeds +30 bps.
 //     (On the dev window that fires at bar 166, after the opening dip, at
 //     $58,284 - it buys the recovery, not the open.)
-//   - Exit: the close falls 250 bps below the highest close since entry.
+//   - Exit: the close falls 300 bps below the highest close since entry.
 //     (On the dev window that never fires; the worst peak-to-close pullback
-//     while holding is ~190 bps.)
+//     while holding is ~190 bps. Widened from 250 bps in revision 1: on 200
+//     block-bootstrap synthetic days the 300 bp trail lifts p10 PnL from
+//     -$12.50 to -$9.30, mean from +$23.49 to +$24.86 and the positive-day
+//     rate from 79% to 82%, with dev PnL unchanged — fewer whipsaw exits
+//     into noise dips that then recover. See work/revision_test.py.)
 //   - Re-entry after an exit: the trailing 60-minute return must exceed +75 bps
 //     again, so it does not buy straight back into a falling market.
 //   - Guardrail fallback: if still flat at bar 1200 (4 hours left) and the
@@ -35,7 +39,7 @@ const SYMBOL = 'CBBTC';
 const LOOKBACK_BARS = 60;
 const ENTER_FIRST_BPS = 30;
 const ENTER_AGAIN_BPS = 75;
-const TRAIL_BPS = 250;
+const TRAIL_BPS = 300;
 const FALLBACK_BAR = 1200;
 const FALLBACK_R60_BPS = -100;
 const MAX_SLIPPAGE_BPS = 500;
